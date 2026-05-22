@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>School Store – SMKS Merdeka Bandung</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FFF8E7;
+    --green: #5CB85C;
+    --green-dark: #449944;
+    --green-light: #A8E6A3;
+    --pink: #E87C7C;
+    --pink-light: #F5B5B5;
+    --blue-sidebar: #C5D8F0;
+    --yellow-header: #F6D860;
+    --text: #2C2C2C;
+    --text-muted: #666;
+    --white: #FFFFFF;
+    --shadow: 0 4px 20px rgba(0,0,0,0.12);
+    --radius: 16px;
+  }
+
+  * { margin:0; padding:0; box-sizing:border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── PAGES ── */
+  .page { display:none; min-height:100vh; }
+  .page.active { display:flex; flex-direction:column; }
+
+  /* ── LANDING PAGE ── */
+  #page-landing {
+    background: var(--cream);
+    flex-direction: column;
+  }
+
+  .landing-header {
+    background: var(--green);
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 0 0 20px 20px;
+    box-shadow: var(--shadow);
+  }
+
+  .landing-header .brand {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.5rem;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+
+  .btn-signin {
+    background: var(--pink);
+    color: white;
+    border: none;
+    padding: 8px 22px;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-signin:hover { background: var(--pink-light); transform: scale(1.05); }
+
+  .landing-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 60px 48px;
+    gap: 32px;
+    flex: 1;
+  }
+
+  .hero-text h1 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 4.5rem;
+    line-height: 1;
+    color: var(--pink);
+    text-shadow: 3px 3px 0 var(--pink-light);
+    margin-bottom: 12px;
+  }
+
+  .hero-text .subtitle {
+    font-weight: 700;
+    font-size: 1.05rem;
+    color: var(--text);
+  }
+  .hero-text .tagline {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    font-style: italic;
+  }
+
+  .hero-mascot {
+    width: 280px;
+    height: 220px;
+    background: #ddd;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 6rem;
+    flex-shrink: 0;
+    box-shadow: var(--shadow);
+  }
+
+  /* ── AUTH PAGES ── */
+  #page-login, #page-register {
+    background: var(--cream);
+    align-items: center;
+    justify-content: center;
+  }
+
+  .auth-card {
+    background: var(--cream);
+    border: 3px solid var(--green);
+    border-radius: 24px;
+    width: 420px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .auth-card-header {
+    background: var(--green);
+    padding: 16px;
+    text-align: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.4rem;
+    color: white;
+    letter-spacing: 1px;
+  }
+
+  .auth-card-body { padding: 36px 40px; }
+
+  .auth-card-body h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 28px;
+    color: var(--text);
+  }
+
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+  }
+  .form-group input {
+    width: 100%;
+    border: none;
+    border-bottom: 2px solid var(--text);
+    background: transparent;
+    padding: 8px 4px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus { border-color: var(--green); }
+
+  .auth-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 10px;
+  }
+
+  .btn-primary {
+    background: var(--pink);
+    color: white;
+    border: none;
+    padding: 10px 30px;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: #d06060; transform: scale(1.04); }
+
+  .auth-switch {
+    text-align: center;
+    margin-top: 16px;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+  .auth-switch a {
+    color: var(--green-dark);
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .auth-switch a:hover { text-decoration: underline; }
+
+  /* ── MAIN LAYOUT (user) ── */
+  #page-home {
+    flex-direction: row;
+  }
+
+  .sidebar {
+    width: 220px;
+    background: var(--blue-sidebar);
+    display: flex;
+    flex-direction: column;
+    padding: 24px 0;
+    min-height: 100vh;
+    flex-shrink: 0;
+  }
+
+  .sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 20px 20px;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    margin-bottom: 16px;
+  }
+
+  .avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--green);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    flex-shrink: 0;
+  }
+
+  .sidebar-user-info .name { font-weight: 700; font-size: 0.9rem; }
+  .sidebar-user-info .email { font-size: 0.75rem; color: var(--text-muted); }
+
+  .sidebar-nav { flex: 1; }
+  .sidebar-nav a {
+    display: block;
+    padding: 10px 22px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text);
+    cursor: pointer;
+    text-decoration: none;
+    border-left: 3px solid transparent;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .sidebar-nav a:hover, .sidebar-nav a.active {
+    background: rgba(255,255,255,0.5);
+    border-left-color: var(--green);
+  }
+
+  .sidebar-logout {
+    padding: 16px 22px 0;
+    border-top: 1px solid rgba(0,0,0,0.1);
+  }
+  .btn-logout {
+    background: var(--pink);
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s;
+  }
+  .btn-logout:hover { background: #c06060; }
+
+  .main-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+  }
+
+  .topbar {
+    background: var(--green);
+    padding: 14px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-shrink: 0;
+  }
+
+  .topbar .brand {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.4rem;
+    color: white;
+  }
+
+  .topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .cart-btn {
+    background: white;
+    border: none;
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    font-size: 1.3rem;
+    cursor: pointer;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.15s;
+  }
+  .cart-btn:hover { transform: scale(1.1); }
+
+  .cart-badge {
+    position: absolute;
+    top: -4px; right: -4px;
+    background: var(--pink);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 700;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .search-bar {
+    display: flex;
+    align-items: center;
+    background: white;
+    border-radius: 50px;
+    padding: 6px 16px;
+    gap: 8px;
+  }
+  .search-bar input {
+    border: none;
+    outline: none;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    width: 160px;
+  }
+
+  .content-area { flex: 1; padding: 28px; overflow-y: auto; }
+
+  /* ── PRODUCT GRID ── */
+  .section-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.6rem;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+
+  .category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+  }
+
+  .category-card {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .category-card:hover { transform: translateY(-4px); box-shadow: 0 8px 28px rgba(0,0,0,0.16); }
+
+  .category-img {
+    height: 130px;
+    background: var(--green-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3.5rem;
+  }
+
+  .category-info { padding: 14px 16px; }
+  .category-info h3 { font-weight: 700; font-size: 1rem; margin-bottom: 4px; }
+  .category-info p { font-size: 0.8rem; color: var(--text-muted); }
+
+  /* ── PRODUCT DETAIL ── */
+  #page-product { flex-direction: column; background: var(--cream); }
+
+  .back-header {
+    background: var(--green);
+    padding: 14px 24px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: white;
+  }
+  .back-btn {
+    background: rgba(255,255,255,0.25);
+    border: none;
+    color: white;
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    font-size: 1rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .product-detail-layout {
+    display: flex;
+    gap: 40px;
+    padding: 40px;
+    align-items: flex-start;
+  }
+
+  .product-image-area {
+    flex-shrink: 0;
+  }
+  .product-main-img {
+    width: 260px; height: 220px;
+    background: var(--green-light);
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .product-variants {
+    display: flex;
+    gap: 10px;
+  }
+  .variant-btn {
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 2px solid #ddd;
+    background: white;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .variant-btn.selected {
+    background: var(--pink-light);
+    border-color: var(--pink);
+  }
+
+  .product-info-area { flex: 1; }
+  .product-info-area h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+  }
+  .product-price { color: var(--text-muted); font-size: 0.95rem; margin-bottom: 24px; }
+
+  .qty-control {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .qty-btn {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    border: 2px solid var(--text);
+    background: white;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+  }
+  .qty-btn:hover { background: var(--green-light); }
+  .qty-display {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.6rem;
+    min-width: 32px;
+    text-align: center;
+  }
+
+  /* ── CART ── */
+  #page-cart { flex-direction: column; background: var(--cream); }
+
+  .cart-layout {
+    display: flex;
+    gap: 28px;
+    padding: 28px;
+    flex: 1;
+  }
+
+  .cart-items-list { flex: 1; }
+
+  .cart-item {
+    background: white;
+    border-radius: 14px;
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+  }
+  .cart-item-img {
+    width: 64px; height: 64px;
+    background: var(--green-light);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+  .cart-item-info { flex: 1; }
+  .cart-item-info .item-name { font-weight: 700; }
+  .cart-item-info .item-variant { font-size: 0.8rem; color: var(--text-muted); }
+  .cart-item-qty { font-weight: 700; color: var(--text-muted); margin: 0 12px; }
+  .remove-btn {
+    background: var(--pink-light);
+    border: none;
+    color: var(--pink);
+    width: 30px; height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .cart-summary {
+    width: 280px;
+    flex-shrink: 0;
+  }
+  .cart-summary-card {
+    background: white;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 20px;
+  }
+  .cart-summary-card h3 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.2rem;
+    margin-bottom: 16px;
+  }
+
+  .buyer-form .form-group { margin-bottom: 14px; }
+  .buyer-form input {
+    width: 100%;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .buyer-form input:focus { border-color: var(--green); }
+
+  .total-row {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    padding: 14px 0;
+    border-top: 2px dashed #eee;
+    margin-top: 14px;
+    font-size: 1.1rem;
+  }
+
+  /* ── PAYMENT ── */
+  #page-payment { flex-direction: column; background: var(--cream); align-items: center; justify-content: center; }
+
+  .payment-card {
+    background: var(--cream);
+    border: 3px solid var(--green);
+    border-radius: 24px;
+    width: 440px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .payment-header {
+    background: var(--green);
+    padding: 18px;
+    text-align: center;
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.6rem;
+    color: white;
+  }
+  .payment-body { padding: 32px; }
+
+  .payment-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .payment-opt {
+    border: 2px solid #ddd;
+    border-radius: 14px;
+    padding: 24px 16px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: white;
+  }
+  .payment-opt:hover { border-color: var(--green); background: var(--green-light); }
+  .payment-opt.selected { border-color: var(--green); background: var(--green-light); }
+  .payment-opt .opt-icon { font-size: 2.5rem; margin-bottom: 8px; }
+  .payment-opt .opt-label { font-weight: 700; }
+
+  .payment-footer { display: flex; gap: 12px; }
+  .btn-secondary {
+    flex: 1;
+    background: #eee;
+    color: var(--text);
+    border: none;
+    padding: 12px;
+    border-radius: 50px;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-secondary:hover { background: #ddd; }
+
+  /* ── SUCCESS ── */
+  #page-success { background: var(--cream); align-items: center; justify-content: center; flex-direction: column; }
+
+  .success-card {
+    text-align: center;
+    padding: 48px 40px;
+    background: white;
+    border-radius: 24px;
+    box-shadow: var(--shadow);
+    max-width: 380px;
+  }
+  .success-icon { font-size: 5rem; margin-bottom: 16px; }
+  .success-card h2 {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    color: var(--green-dark);
+    margin-bottom: 10px;
+  }
+  .success-card p { color: var(--text-muted); margin-bottom: 24px; }
+
+  /* ── ADMIN ── */
+  #page-admin { flex-direction: column; background: var(--cream); }
+
+  .admin-layout { display: flex; flex: 1; }
+
+  .admin-sidebar {
+    width: 220px;
+    background: var(--blue-sidebar);
+    padding: 24px 0;
+    min-height: 100vh;
+    flex-shrink: 0;
+  }
+  .admin-sidebar .sidebar-nav a {
+    display: block;
+    padding: 12px 22px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--text);
+    cursor: pointer;
+    border-left: 3px solid transparent;
+    transition: background 0.15s, border-color 0.15s;
+  }
+  .admin-sidebar .sidebar-nav a:hover,
+  .admin-sidebar .sidebar-nav a.active {
+    background: rgba(255,255,255,0.5);
+    border-left-color: var(--green);
+  }
+
+  .admin-content { flex: 1; padding: 28px; }
+
+  .admin-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .stat-card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    text-align: center;
+  }
+  .stat-card .stat-icon { font-size: 2rem; margin-bottom: 8px; }
+  .stat-card .stat-value {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.8rem;
+    color: var(--green-dark);
+  }
+  .stat-card .stat-label { font-size: 0.8rem; color: var(--text-muted); }
+
+  .data-table {
+    width: 100%;
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    border-collapse: collapse;
+  }
+  .data-table th {
+    background: var(--yellow-header);
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 0.85rem;
+  }
+  .data-table td {
+    padding: 11px 16px;
+    border-bottom: 1px solid #f0f0f0;
+    font-size: 0.88rem;
+  }
+  .data-table tr:last-child td { border-bottom: none; }
+  .data-table tr:hover td { background: #fafafa; }
+
+  .badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: 700;
+  }
+  .badge-green { background: var(--green-light); color: var(--green-dark); }
+  .badge-pink { background: var(--pink-light); color: #a04040; }
+  .badge-yellow { background: #fff3c0; color: #a07000; }
+
+  /* ── HISTORY ── */
+  .history-item {
+    background: white;
+    border-radius: 14px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .history-info .h-date { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; }
+  .history-info .h-items { font-weight: 700; }
+  .history-total { font-family: 'Fredoka One', cursive; font-size: 1.2rem; color: var(--green-dark); }
+
+  /* animations */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .page.active { animation: fadeIn 0.3s ease; }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+  }
+  .empty-state .es-icon { font-size: 4rem; margin-bottom: 16px; }
+  .empty-state p { font-size: 1rem; }
+</style>
+</head>
+<body>
+
+<!-- ══════════ LANDING ══════════ -->
+<div id="page-landing" class="page active">
+  <div class="landing-header">
+    <span class="brand">School Store</span>
+    <button class="btn-signin" onclick="goto('login')">Sign In</button>
+  </div>
+  <div class="landing-hero">
+    <div class="hero-text">
+      <h1>HI!!<br>WELCOME</h1>
+      <p class="subtitle">Welcome to our School Store</p>
+      <p class="tagline">Find your school needs here!</p>
+
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ LOGIN ══════════ -->
+<div id="page-login" class="page">
+  <div class="auth-card">
+    <div class="auth-card-header">School Store</div>
+    <div class="auth-card-body">
+      <h2>LOGIN</h2>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="login-user" placeholder="masukkan username">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-pass" placeholder="masukkan password">
+      </div>
+      <div class="auth-footer">
+        <button class="btn-primary" onclick="doLogin()">Login</button>
+      </div>
+      <div class="auth-switch">
+        Belum punya akun? <a onclick="goto('register')">Daftar di sini</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ REGISTER ══════════ -->
+<div id="page-register" class="page">
+  <div class="auth-card">
+    <div class="auth-card-header">School Store</div>
+    <div class="auth-card-body">
+      <h2>YOU DON'T HAVE ACCOUNT?</h2>
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" placeholder="masukkan username">
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="masukkan email">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" placeholder="buat password">
+      </div>
+      <div class="form-group">
+        <label style="font-style:italic;font-size:0.85rem">Confirm ur password</label>
+        <input type="password" placeholder="konfirmasi password">
+      </div>
+      <div class="auth-footer">
+        <button class="btn-primary" onclick="goto('home')">Done</button>
+      </div>
+      <div class="auth-switch">
+        Sudah punya akun? <a onclick="goto('login')">Login</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ HOME (user) ══════════ -->
+<div id="page-home" class="page">
+  <aside class="sidebar">
+    <div class="sidebar-user">
+      <div class="avatar"></div>
+      <div class="sidebar-user-info">
+        <div class="name" id="sidebar-name">ur username</div>
+        <div class="email" id="sidebar-email">Your email</div>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <a onclick="showSection('products')" class="active" id="nav-products">🛍️ Produk</a>
+      <a onclick="showSection('history')" id="nav-history">📋 My History</a>
+      <a onclick="openCart()" id="nav-basket">🛒 My Basket</a>
+    </nav>
+    <div class="sidebar-logout">
+      <button class="btn-logout" onclick="goto('landing')">Logout</button>
+    </div>
+  </aside>
+
+  <div class="main-content">
+    <div class="topbar">
+      <span class="brand">School Store</span>
+      <div class="topbar-right">
+        <button class="cart-btn" onclick="openCart()">
+          🛒
+          <span class="cart-badge" id="cart-count">0</span>
+        </button>
+        <div class="search-bar">
+          <span>🔍</span>
+          <input type="text" placeholder="Cari produk..." oninput="filterProducts(this.value)">
+        </div>
+      </div>
+    </div>
+
+    <div class="content-area" id="content-area">
+      <!-- Products section -->
+      <div id="section-products">
+        <p class="section-title">Kategori Produk</p>
+        <div class="category-grid" id="product-grid"></div>
+      </div>
+
+      <!-- History section -->
+      <div id="section-history" style="display:none">
+        <p class="section-title">Riwayat Transaksi</p>
+        <div id="history-list"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PRODUCT DETAIL ══════════ -->
+<div id="page-product" class="page">
+  <div class="back-header">
+    <button class="back-btn" onclick="goto('home')">←</button>
+    <span style="font-weight:700;font-size:1.1rem" id="detail-category">Detail Produk</span>
+  </div>
+  <div class="product-detail-layout">
+    <div class="product-image-area">
+      <div class="product-main-img" id="detail-emoji">📦</div>
+      <div class="product-variants" id="detail-variants"></div>
+    </div>
+    <div class="product-info-area">
+      <h2 id="detail-name">Nama Produk</h2>
+      <p class="product-price" id="detail-price">Harga: Rp.500 – Rp.3000</p>
+      <div class="qty-control">
+        <button class="qty-btn" onclick="changeQty(-1)">−</button>
+        <span class="qty-display" id="qty-display">0</span>
+        <button class="qty-btn" onclick="changeQty(1)">+</button>
+      </div>
+      <button class="btn-primary" style="width:180px" onclick="addToCart()">🛒 Tambah ke Keranjang</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ CART ══════════ -->
+<div id="page-cart" class="page">
+  <div class="back-header">
+    <button class="back-btn" onclick="goto('home')">←</button>
+    <span style="font-weight:700;font-size:1.1rem">Keranjang / Konfirmasi Pesanan</span>
+  </div>
+  <div class="cart-layout">
+    <div class="cart-items-list" id="cart-items-list"></div>
+    <div class="cart-summary">
+      <div class="cart-summary-card">
+        <h3>Identitas Pembeli</h3>
+        <div class="buyer-form">
+          <div class="form-group">
+            <input type="text" id="buyer-name" placeholder="Nama lengkap">
+          </div>
+          <div class="form-group">
+            <input type="text" id="buyer-class" placeholder="Kelas (contoh: XII RPL 1)">
+          </div>
+        </div>
+        <div class="total-row">
+          <span>Total</span>
+          <span id="cart-total">Rp 0</span>
+        </div>
+        <button class="btn-primary" style="width:100%;margin-top:12px" onclick="goto('payment')"> Payment</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PAYMENT ══════════ -->
+<div id="page-payment" class="page">
+  <div class="payment-card">
+    <div class="payment-header">Transaction</div>
+    <div class="payment-body">
+      <p style="margin-bottom:20px;font-weight:600;color:var(--text-muted)">Pilih metode pembayaran:</p>
+      <div class="payment-options">
+        <div class="payment-opt" id="opt-ewallet" onclick="selectPayment('ewallet')">
+          <div class="opt-icon">📱</div>
+          <div class="opt-label">E-Wallet / QRIS</div>
+        </div>
+        <div class="payment-opt" id="opt-cash" onclick="selectPayment('cash')">
+          <div class="opt-icon">💵</div>
+          <div class="opt-label">Cash</div>
+        </div>
+      </div>
+      <div class="payment-footer">
+        <button class="btn-secondary" onclick="goto('cart')">← Back</button>
+        <button class="btn-primary" style="flex:1" onclick="confirmPayment()">✅ Konfirmasi</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ SUCCESS ══════════ -->
+<div id="page-success" class="page">
+  <div class="success-card">
+    <div class="success-icon"></div>
+    <h2>Pesanan Berhasil!</h2>
+    <p>Terima kasih, pesanan kamu sudah dicatat. Silakan tunjukkan struk ini ke kasir.</p>
+    <div style="background:var(--green-light);border-radius:12px;padding:16px;margin-bottom:20px;text-align:left" id="receipt-detail"></div>
+    <button class="btn-primary" style="width:100%" onclick="goto('home')">Kembali ke Beranda</button>
+  </div>
+</div>
+
+<!-- ══════════ ADMIN ══════════ -->
+<div id="page-admin" class="page">
+  <div class="back-header">
+    <span style="font-weight:700;font-size:1.1rem">👨‍💼 Admin Dashboard – School Store</span>
+    <button class="btn-logout" style="margin-left:auto" onclick="goto('landing')">Logout</button>
+  </div>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <div style="padding:0 20px 20px;font-size:0.8rem;color:var(--text-muted);font-weight:600">ADMIN PANEL</div>
+      <nav class="sidebar-nav">
+        <a onclick="showAdmin('dashboard')" class="active" id="adm-dashboard">Dashboard</a>
+        <a onclick="showAdmin('produk')" id="adm-produk">Kelola Produk</a>
+        <a onclick="showAdmin('stok')" id="adm-stok">Kelola Stok</a>
+        <a onclick="showAdmin('users')" id="adm-users">👥 Kelola User</a>
+        <a onclick="showAdmin('transaksi')" id="adm-transaksi">Kelola Pembayaran</a>
+      </nav>
+    </aside>
+
+    <div class="admin-content" id="admin-content-area">
+      <!-- filled by JS -->
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══ DATA ═══
+const PRODUCTS = [
+  { id:1, name:'Pulpen', category:'ATK', emoji:'🖊️', price:2000, variants:['Hitam','Merah','Biru'], stock:80 },
+  { id:2, name:'Pensil 2B', category:'ATK', emoji:'✏️', price:1500, variants:['HB','2B','4B'], stock:60 },
+  { id:3, name:'Penghapus', category:'ATK', emoji:'🔘', price:1000, variants:['Kecil','Besar'], stock:45 },
+  { id:4, name:'Penggaris', category:'ATK', emoji:'📏', price:2500, variants:['30cm','60cm'], stock:30 },
+  { id:5, name:'Print Hitam Putih', category:'Print & Photocopy', emoji:'🖨️', price:500, variants:['A4','A5','F4'], stock:999 },
+  { id:6, name:'Print Warna', category:'Print', emoji:'🎨', price:1500, variants:['A4','A5'], stock:999 },
+  { id:8, name:'Paper HVS A4', category:'Paper', emoji:'📄', price:500, variants:['A5','A4','B5'], stock:200 },
+  { id:10, name:'Buku Tulis', category:'ATK', emoji:'📓', price:4000, variants:['40lbr','58lbr','100lbr'], stock:50 },
+];
+
+const CATEGORIES = [
+  { name:'Alat Tulis Kantor', emoji:'✏️', filter:'ATK' },
+  { name:'Print & Photocopy', emoji:'🖨️', filter:'Print & Photocopy' },
+  { name:'Paper', emoji:'📄', filter:'Paper' },
+];
+
+let cart = [];
+let currentProduct = null;
+let currentQty = 0;
+let selectedVariant = null;
+let selectedPayment = null;
+let history = [];
+let currentUser = { name:'Arina', email:'arina@smks.sch.id', role:'user' };
+
+// ═══ NAVIGATION ═══
+function goto(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  if (page==='home') renderProducts(PRODUCTS);
+  if (page==='cart') renderCart();
+  if (page==='admin') showAdmin('dashboard');
+}
+
+function doLogin() {
+  const user = document.getElementById('login-user').value.trim();
+  const pass = document.getElementById('login-pass').value.trim();
+  if (!user || !pass) { alert('Isi username dan password!'); return; }
+  if (user.toLowerCase()==='admin' && pass==='admin') {
+    goto('admin'); return;
+  }
+  document.getElementById('sidebar-name').textContent = user;
+  document.getElementById('sidebar-email').textContent = user+'@smks.sch.id';
+  currentUser.name = user;
+  goto('home');
+}
+
+// ═══ PRODUCTS ═══
+function renderProducts(prods) {
+  const grid = document.getElementById('product-grid');
+  if (!prods || prods.length===0) {
+    grid.innerHTML = '<div class="empty-state"><div class="es-icon">🔍</div><p>Produk tidak ditemukan</p></div>';
+    return;
+  }
+  // group by category
+  const cats = {};
+  prods.forEach(p => {
+    if (!cats[p.category]) cats[p.category] = [];
+    cats[p.category].push(p);
+  });
+  grid.innerHTML = '';
+  prods.forEach(p => {
+    grid.innerHTML += `
+      <div class="category-card" onclick="openProduct(${p.id})">
+        <div class="category-img">${p.emoji}</div>
+        <div class="category-info">
+          <h3>${p.name}</h3>
+          <p>${p.category} · Rp ${p.price.toLocaleString('id')}</p>
+        </div>
+      </div>`;
+  });
+}
+
+function filterProducts(q) {
+  const filtered = PRODUCTS.filter(p =>
+    p.name.toLowerCase().includes(q.toLowerCase()) ||
+    p.category.toLowerCase().includes(q.toLowerCase())
+  );
+  renderProducts(filtered);
+}
+
+function showSection(s) {
+  document.getElementById('section-products').style.display = s==='products' ? '' : 'none';
+  document.getElementById('section-history').style.display = s==='history' ? '' : 'none';
+  ['products','history'].forEach(n => {
+    const el = document.getElementById('nav-'+n);
+    if (el) el.classList.toggle('active', n===s);
+  });
+  if (s==='history') renderHistory();
+}
+
+// ═══ PRODUCT DETAIL ═══
+function openProduct(id) {
+  currentProduct = PRODUCTS.find(p=>p.id===id);
+  currentQty = 0;
+  selectedVariant = currentProduct.variants[0];
+  document.getElementById('detail-category').textContent = currentProduct.category;
+  document.getElementById('detail-emoji').textContent = currentProduct.emoji;
+  document.getElementById('detail-name').textContent = currentProduct.name;
+  document.getElementById('detail-price').textContent = `Harga: Rp ${currentProduct.price.toLocaleString('id')}`;
+  document.getElementById('qty-display').textContent = currentQty;
+  // variants
+  const vEl = document.getElementById('detail-variants');
+  vEl.innerHTML = currentProduct.variants.map((v,i)=>
+    `<button class="variant-btn ${i===0?'selected':''}" onclick="selectVariant(this,'${v}')">${v}</button>`
+  ).join('');
+  goto('product');
+}
+
+function selectVariant(btn, v) {
+  selectedVariant = v;
+  document.querySelectorAll('.variant-btn').forEach(b=>b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function changeQty(d) {
+  currentQty = Math.max(0, currentQty + d);
+  document.getElementById('qty-display').textContent = currentQty;
+}
+
+function addToCart() {
+  if (!currentQty) { alert('Pilih jumlah dulu!'); return; }
+  const existing = cart.find(c=>c.id===currentProduct.id && c.variant===selectedVariant);
+  if (existing) { existing.qty += currentQty; }
+  else { cart.push({ id:currentProduct.id, name:currentProduct.name, emoji:currentProduct.emoji, price:currentProduct.price, variant:selectedVariant, qty:currentQty }); }
+  updateCartBadge();
+  goto('home');
+}
+
+function updateCartBadge() {
+  const total = cart.reduce((s,c)=>s+c.qty,0);
+  document.getElementById('cart-count').textContent = total;
+}
+
+// ═══ CART ═══
+function openCart() { goto('cart'); }
+
+function renderCart() {
+  const el = document.getElementById('cart-items-list');
+  if (!cart.length) {
+    el.innerHTML = '<div class="empty-state"><div class="es-icon">🛒</div><p>Keranjang masih kosong</p></div>';
+    document.getElementById('cart-total').textContent = 'Rp 0';
+    return;
+  }
+  el.innerHTML = cart.map((c,i)=>`
+    <div class="cart-item">
+      <div class="cart-item-img">${c.emoji}</div>
+      <div class="cart-item-info">
+        <div class="item-name">${c.name}</div>
+        <div class="item-variant">${c.variant}</div>
+      </div>
+      <span class="cart-item-qty">${c.qty}×</span>
+      <span style="font-weight:700">Rp ${(c.price*c.qty).toLocaleString('id')}</span>
+      <button class="remove-btn" onclick="removeCart(${i})">✕</button>
+    </div>`).join('');
+  const total = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  document.getElementById('cart-total').textContent = `Rp ${total.toLocaleString('id')}`;
+}
+
+function removeCart(i) {
+  cart.splice(i,1);
+  updateCartBadge();
+  renderCart();
+}
+
+// ═══ PAYMENT ═══
+function selectPayment(m) {
+  selectedPayment = m;
+  document.getElementById('opt-ewallet').classList.toggle('selected', m==='ewallet');
+  document.getElementById('opt-cash').classList.toggle('selected', m==='cash');
+}
+
+function confirmPayment() {
+  if (!selectedPayment) { alert('Pilih metode pembayaran!'); return; }
+  const name = document.getElementById('buyer-name').value || currentUser.name;
+  const cls = document.getElementById('buyer-class').value || '-';
+  const total = cart.reduce((s,c)=>s+c.price*c.qty,0);
+  const items = cart.map(c=>`${c.name} (${c.variant}) ×${c.qty}`).join(', ');
+  const now = new Date().toLocaleDateString('id-ID',{day:'2-digit',month:'long',year:'numeric'});
+
+  // save to history
+  history.unshift({ date:now, items, total, method:selectedPayment==='cash'?'Cash':'E-Wallet/QRIS', buyer:name, cls });
+
+  document.getElementById('receipt-detail').innerHTML = `
+    <p><b>Pembeli:</b> ${name} – ${cls}</p>
+    <p><b>Produk:</b> ${items}</p>
+    <p><b>Total:</b> Rp ${total.toLocaleString('id')}</p>
+    <p><b>Metode:</b> ${selectedPayment==='cash'?'💵 Cash':'📱 E-Wallet/QRIS'}</p>
+    <p><b>Tanggal:</b> ${now}</p>`;
+
+  cart = [];
+  updateCartBadge();
+  selectedPayment = null;
+  goto('success');
+}
+
+// ═══ HISTORY ═══
+function renderHistory() {
+  const el = document.getElementById('history-list');
+  if (!history.length) {
+    el.innerHTML = '<div class="empty-state"><div class="es-icon">📋</div><p>Belum ada transaksi</p></div>';
+    return;
+  }
+  el.innerHTML = history.map(h=>`
+    <div class="history-item">
+      <div class="history-info">
+        <div class="h-date">📅 ${h.date} · ${h.method}</div>
+        <div class="h-items">${h.items}</div>
+        <div style="font-size:0.8rem;color:var(--text-muted)">👤 ${h.buyer} – ${h.cls}</div>
+      </div>
+      <div class="history-total">Rp ${h.total.toLocaleString('id')}</div>
+    </div>`).join('');
+}
+
+// ═══ ADMIN ═══
+const ADMIN_VIEWS = {
+  dashboard() {
+    return `
+      <p class="section-title">📊 Dashboard</p>
+      <div class="admin-cards">
+        <div class="stat-card"><div class="stat-icon">📦</div><div class="stat-value">${PRODUCTS.length}</div><div class="stat-label">Total Produk</div></div>
+        <div class="stat-card"><div class="stat-icon">👥</div><div class="stat-value">42</div><div class="stat-label">Total User</div></div>
+        <div class="stat-card"><div class="stat-icon">💳</div><div class="stat-value">${history.length}</div><div class="stat-label">Transaksi</div></div>
+        <div class="stat-card"><div class="stat-icon">💰</div><div class="stat-value">Rp ${history.reduce((s,h)=>s+h.total,0).toLocaleString('id')}</div><div class="stat-label">Total Penjualan</div></div>
+      </div>
+      <p class="section-title">Transaksi Terbaru</p>
+      ${history.length?`<table class="data-table">
+        <thead><tr><th>Tanggal</th><th>Pembeli</th><th>Kelas</th><th>Produk</th><th>Total</th><th>Metode</th></tr></thead>
+        <tbody>${history.map(h=>`<tr><td>${h.date}</td><td>${h.buyer}</td><td>${h.cls}</td><td>${h.items}</td><td>Rp ${h.total.toLocaleString('id')}</td><td><span class="badge ${h.method==='Cash'?'badge-green':'badge-yellow'}">${h.method}</span></td></tr>`).join('')}</tbody>
+      </table>`:'<div class="empty-state"><div class="es-icon">📊</div><p>Belum ada transaksi</p></div>'}`;
+  },
+  produk() {
+    return `
+      <p class="section-title">Kelola Produk</p>
+      <table class="data-table">
+        <thead><tr><th>ID</th><th>Produk</th><th>Kategori</th><th>Harga</th><th>Stok</th><th>Status</th></tr></thead>
+        <tbody>
+          ${PRODUCTS.map(p=>`<tr>
+            <td>${p.id}</td>
+            <td>${p.emoji} ${p.name}</td>
+            <td>${p.category}</td>
+            <td>Rp ${p.price.toLocaleString('id')}</td>
+            <td>${p.stock}</td>
+            <td><span class="badge ${p.stock>20?'badge-green':'badge-pink'}">${p.stock>20?'Tersedia':'Hampir Habis'}</span></td>
+          </tr>`).join('')}
+        </tbody>
+      </table>`;
+  },
+  stok() {
+    return `
+      <p class="section-title">📋 Kelola Stok (Inventory)</p>
+      <table class="data-table">
+        <thead><tr><th>Nama Barang</th><th>Stok Barang</th><th>Barang Tersedia</th><th>Barang Masuk</th><th>Barang Keluar</th></tr></thead>
+        <tbody>
+          ${PRODUCTS.map(p=>`<tr>
+            <td>${p.emoji} ${p.name}</td>
+            <td>${p.stock}</td>
+            <td><span class="badge ${p.stock>20?'badge-green':'badge-pink'}">${p.stock}</span></td>
+            <td>${Math.floor(Math.random()*30)+10}</td>
+            <td>${Math.floor(Math.random()*15)}</td>
+          </tr>`).join('')}
+        </tbody>
+      </table>`;
+  },
+  users() {
+    const users = [
+      {name:'Arina Hanifah',email:'arina@smks.sch.id',role:'User',status:'Aktif'},
+      {name:'Budi Santoso',email:'budi@smks.sch.id',role:'User',status:'Aktif'},
+      {name:'Citra Dewi',email:'citra@smks.sch.id',role:'User',status:'Aktif'},
+      {name:'Admin Toko',email:'admin@smks.sch.id',role:'Admin',status:'Aktif'},
+    ];
+    return `
+      <p class="section-title">👥 Kelola Data Pengguna</p>
+      <table class="data-table">
+        <thead><tr><th>Nama</th><th>Email</th><th>Role</th><th>Status</th></tr></thead>
+        <tbody>${users.map(u=>`<tr><td>${u.name}</td><td>${u.email}</td><td><span class="badge badge-yellow">${u.role}</span></td><td><span class="badge badge-green">${u.status}</span></td></tr>`).join('')}</tbody>
+      </table>`;
+  },
+  transaksi() {
+    return `
+      <p class="section-title">💳 Kelola Pembayaran</p>
+      ${history.length?`<table class="data-table">
+        <thead><tr><th>Tanggal</th><th>Pembeli</th><th>Kelas</th><th>Total</th><th>Metode</th><th>Status</th></tr></thead>
+        <tbody>${history.map(h=>`<tr>
+          <td>${h.date}</td><td>${h.buyer}</td><td>${h.cls}</td>
+          <td>Rp ${h.total.toLocaleString('id')}</td>
+          <td><span class="badge badge-yellow">${h.method}</span></td>
+          <td><span class="badge badge-green">✅ Lunas</span></td>
+        </tr>`).join('')}</tbody>
+      </table>`:'<div class="empty-state"><div class="es-icon">💳</div><p>Belum ada data pembayaran</p></div>'}`;
+  }
+};
+
+function showAdmin(section) {
+  document.querySelectorAll('.admin-sidebar .sidebar-nav a').forEach(a=>a.classList.remove('active'));
+  const el = document.getElementById('adm-'+section);
+  if (el) el.classList.add('active');
+  document.getElementById('admin-content-area').innerHTML = ADMIN_VIEWS[section]();
+}
+
+// ── init ──
+renderProducts(PRODUCTS);
+</script>
+</body>
+</html>
